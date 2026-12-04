@@ -81,7 +81,7 @@ namespace household_budget.Forms.DataForms
         }
 
         private void LoadList() => dataGridView.DataSource =
-            _operationRepository.ReadOperations(null, null);
+            _operationRepository.ReadOperations();
 
         private bool TryGetIdentifierFromSelectedRow(out int id)
         {

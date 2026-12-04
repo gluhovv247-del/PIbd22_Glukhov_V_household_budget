@@ -22,10 +22,13 @@ public class Operation
     [Column("importance")]
     public OperationImportance Importance { get; private set; }
 
+    [Column("amount")]
+    public decimal Amount { get; internal set; }
+
     [ForeignKey(nameof(FamilyMember))]
     public int FamilyMemberId { get; private set; }
 
-    public static Operation CreateOperation(int id, DateTime createTime, int operationCategoryId, OperationImportance importance, int familyMemberId)
+    public static Operation CreateOperation(int id, DateTime createTime, int operationCategoryId, OperationImportance importance, decimal amount, int familyMemberId)
     {
         return new Operation
         {
@@ -33,7 +36,8 @@ public class Operation
             CreateTime = createTime,
             OperationCategoryId = operationCategoryId,
             Importance = importance,
-            FamilyMemberId = familyMemberId
+            FamilyMemberId = familyMemberId,
+            Amount = amount
         };
     }
 

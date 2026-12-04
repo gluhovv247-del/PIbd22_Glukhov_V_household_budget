@@ -36,6 +36,8 @@
             label3 = new Label();
             buttonSave = new Button();
             buttonCancel = new Button();
+            textBoxAmount = new TextBox();
+            labelAmount = new Label();
             SuspendLayout();
             // 
             // checkedListBoxImportance
@@ -91,7 +93,7 @@
             // 
             // buttonSave
             // 
-            buttonSave.Location = new Point(118, 327);
+            buttonSave.Location = new Point(113, 390);
             buttonSave.Name = "buttonSave";
             buttonSave.Size = new Size(94, 29);
             buttonSave.TabIndex = 6;
@@ -101,7 +103,7 @@
             // 
             // buttonCancel
             // 
-            buttonCancel.Location = new Point(301, 327);
+            buttonCancel.Location = new Point(296, 390);
             buttonCancel.Name = "buttonCancel";
             buttonCancel.Size = new Size(94, 29);
             buttonCancel.TabIndex = 7;
@@ -109,11 +111,29 @@
             buttonCancel.UseVisualStyleBackColor = true;
             buttonCancel.Click += buttonCancel_Click;
             // 
+            // textBoxAmount
+            // 
+            textBoxAmount.Location = new Point(229, 305);
+            textBoxAmount.Name = "textBoxAmount";
+            textBoxAmount.Size = new Size(246, 27);
+            textBoxAmount.TabIndex = 8;
+            // 
+            // labelAmount
+            // 
+            labelAmount.AutoSize = true;
+            labelAmount.Location = new Point(45, 308);
+            labelAmount.Name = "labelAmount";
+            labelAmount.Size = new Size(83, 20);
+            labelAmount.TabIndex = 9;
+            labelAmount.Text = "Стоимость";
+            // 
             // FormCreateOperation
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(532, 453);
+            Controls.Add(labelAmount);
+            Controls.Add(textBoxAmount);
             Controls.Add(buttonCancel);
             Controls.Add(buttonSave);
             Controls.Add(label3);
@@ -138,5 +158,7 @@
         private Label label3;
         private Button buttonSave;
         private Button buttonCancel;
+        private TextBox textBoxAmount;
+        private Label labelAmount;
     }
 }

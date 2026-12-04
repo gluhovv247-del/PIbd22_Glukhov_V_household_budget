@@ -8,7 +8,7 @@ namespace household_budget.Repositories;
 public interface IOperationRepository
 {
     IEnumerable<Operation> ReadOperations(
-        DateTime? dateFrom, DateTime? dateTo,
+        DateTime? dateFrom = null, DateTime? dateTo = null,
         int? operationCategoryId = null, int? familyMemberId = null
         );
     void CreateOperation(Operation family);
