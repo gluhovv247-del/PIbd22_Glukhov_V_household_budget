@@ -33,11 +33,11 @@ public class ExcelBuilder
     public ExcelBuilder AddHeader(string header, int startIndex, int count)
     {
         CreateCell(startIndex, _rowIndex, header,
-        StyleIndex.SimpleTextWithoutBorder);
+        StyleIndex.BoldTextWithBorder);
         for (int i = startIndex + 1; i < startIndex + count; ++i)
         {
             CreateCell(i, _rowIndex, "",
-            StyleIndex.SimpleTextWithoutBorder);
+            StyleIndex.SimpleTextWithBorder);
         }
         _mergeCells.Append(new MergeCell()
         {
@@ -52,7 +52,7 @@ public class ExcelBuilder
     public ExcelBuilder AddParagraph(string text, int columnIndex)
     {
         CreateCell(columnIndex, _rowIndex++, text,
-        StyleIndex.SimpleTextWithoutBorder);
+        StyleIndex.BoldTextWithBorder);
         return this;
     }
 
@@ -82,7 +82,7 @@ public class ExcelBuilder
         for (var j = 0; j < data.First().Length; ++j)
         {
             CreateCell(j, _rowIndex, data.First()[j],
-            StyleIndex.SimpleTextWithoutBorder);
+            StyleIndex.BoldTextWithBorder);
         }
         _rowIndex++;
         for (var i = 1; i < data.Count - 1; ++i)
@@ -90,14 +90,14 @@ public class ExcelBuilder
             for (var j = 0; j < data[i].Length; ++j)
             {
                 CreateCell(j, _rowIndex, data[i][j],
-                StyleIndex.SimpleTextWithoutBorder);
+                StyleIndex.SimpleTextWithBorder);
             }
             _rowIndex++;
         }
         for (var j = 0; j < data.Last().Length; ++j)
         {
             CreateCell(j, _rowIndex, data.Last()[j],
-            StyleIndex.SimpleTextWithoutBorder);
+            StyleIndex.BoldTextWithBorder);
         }
         _rowIndex++;
         return this;
@@ -328,8 +328,8 @@ StyleIndex styleIndex)
             _sheetData.Append(row);
         }
         var newCell = row.Elements<Cell>()
-        .FirstOrDefault(c => c.CellReference != null &&
-        c.CellReference.Value == columnName + rowIndex);
+            .FirstOrDefault(c => c.CellReference != null &&
+                c.CellReference.Value == columnName + rowIndex);
         if (newCell == null)
         {
             Cell? refCell = null;

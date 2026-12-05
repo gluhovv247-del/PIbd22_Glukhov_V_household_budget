@@ -1,4 +1,6 @@
-﻿using household_budget.Builders;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
+using household_budget.Builders;
+using household_budget.Entities;
 using household_budget.Repositories;
 using Microsoft.Extensions.Logging;
 using System;
@@ -37,6 +39,11 @@ public class DocReport
     {
         try
         {
+            _logger.LogInformation(
+                    "Начало формирования word отчёта. FilePath={FilePath}, includeAnimals={IncludeAnimals}, " +
+                    "includeEmployees={IncludeEmployees}, includeFeeds={IncludeFeeds}",
+                    filePath, includeAnimals, includeEmployees, includeFeeds);
+
             var builder = new WordBuilder(filePath)
             .AddHeader("Документ со справочниками");
             if (includeAnimals)
@@ -48,20 +55,28 @@ public class DocReport
             if (includeEmployees)
             {
                 builder.AddParagraph("Участники семьи")
-                .AddTable([2400, 2400, 2400], GetFamilyMembers());
+                .AddTable([3066, 3066, 3066], GetFamilyMembers());
             }
             if (includeFeeds)
             {
                 builder.AddParagraph("Категории операций")
-                .AddTable([2400, 2400, 2400],
+                .AddTable([3066, 3066, 3066],
                 GetOperationCategories());
             }
             builder.Build();
+
+            _logger.LogInformation(
+                "Отчёт успешно сформирован и сохранён. FilePath={FilePath}",
+                filePath);
+
             return true;
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Ошибка при формировании документа");
+            _logger.LogError(
+                 ex,
+                 "Ошибка при формировании отчёта. FilePath={FilePath}",
+                 filePath);
             return false;
         }
     }

@@ -1,6 +1,9 @@
-﻿using household_budget.Builders;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
+using household_budget.Builders;
+using household_budget.Entities;
 using household_budget.Repositories;
 using Microsoft.Extensions.Logging;
+using Serilog.Core;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -25,15 +28,27 @@ public class PdfReport
     {
         try
         {
+            _logger.LogInformation(
+                    "Начало формирования pdf отчёта. FilePath={FilePath}, DateTime={DateTime}",
+                    filePath, dateTime);
+
             new PdfBuilder(filePath)
             .AddHeader("Операции пользователей")
             .AddPieChart("Совершенные операции", GetData(dateTime))
             .Build();
+
+            _logger.LogInformation(
+                "Отчёт успешно сформирован и сохранён. FilePath={FilePath}",
+                filePath);
+
             return true;
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Ошибка при формировании документа");
+            _logger.LogError(
+                ex,
+                "Ошибка при формировании отчёта. FilePath={FilePath}",
+                filePath);
             return false;
         }
     }

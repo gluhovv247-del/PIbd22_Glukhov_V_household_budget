@@ -1,6 +1,7 @@
 ﻿using household_budget.Builders;
 using household_budget.Repositories;
 using Microsoft.Extensions.Logging;
+using MigraDoc.DocumentObjectModel.Tables;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -29,17 +30,31 @@ DateTime endDate)
     {
         try
         {
+            _logger.LogInformation(
+                    "Начало формирования excel отчёта. FilePath={FilePath}, FamilyMemberId={FamilyMemberId}, " +
+                    "StartDate={StartDate:yyyy-MM-dd}, EndDate={EndDate:yyyy-MM-dd}",
+                    filePath, familyMemberId, startDate, endDate);
+
             new ExcelBuilder(filePath)
             .AddHeader("Сводка по расходам", 0, 4)
             .AddParagraph("за период", 0)
             .AddTable([10, 10, 15, 15], GetData(familyMemberId, startDate,
             endDate))
             .Build();
+
+            _logger.LogInformation(
+                "Отчёт успешно сформирован и сохранён. FilePath={FilePath}",
+                filePath);
+
             return true;
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Ошибка при формировании документа");
+            _logger.LogError(
+                ex,
+                "Ошибка при формировании отчёта. FilePath={FilePath}",
+                filePath);
+
             return false;
         }
     }
