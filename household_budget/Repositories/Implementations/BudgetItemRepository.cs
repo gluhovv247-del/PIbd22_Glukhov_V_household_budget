@@ -27,7 +27,7 @@ public class BudgetItemRepository : IBudgetItemRepository
         
         try
         {
-            var budgetItems = _context.BudgetItems.AsNoTracking().ToList();
+            var budgetItems = _context.BudgetItems.Include(x => x.Budget).ToList();
             _logger.LogDebug("Объект: {json}",
             JsonConvert.SerializeObject(budgetItems));
             return budgetItems;

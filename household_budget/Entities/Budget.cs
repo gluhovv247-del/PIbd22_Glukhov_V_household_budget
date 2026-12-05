@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
-
+using Newtonsoft.Json;
 namespace household_budget.Entities;
 
 public class Budget
@@ -33,6 +33,7 @@ public class Budget
     }
 
     public Family Family { get; private set; } = null!;
+    [JsonIgnore]
     public List<BudgetItem>? BudgetItems { get; internal set; }
     public List<BudgetReport>? BudgetReports { get; internal set; }
 }

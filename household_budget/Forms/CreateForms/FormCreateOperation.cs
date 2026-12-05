@@ -75,11 +75,18 @@ namespace household_budget.Forms.CreateForms
             {
                 importance |= (OperationImportance)elem;
             }
+
+            if (!decimal.TryParse(textBoxAmount.Text, out decimal amount))
+            {
+                throw new Exception("Некорректная сумма");
+            }
+
             return Operation.CreateOperation(
                 id,
                 DateTime.UtcNow,
                 (int)comboBoxCategoryOperation.SelectedValue,
                 importance,
+                amount,
                 (int)comboBoxFamilyMember.SelectedValue
             );
         }

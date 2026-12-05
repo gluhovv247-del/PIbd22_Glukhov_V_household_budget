@@ -26,6 +26,8 @@ public class BudgetItem
     [Column("family_member_id")]
     public int FamilyMemberId { get; internal set; }
 
+    public Budget Budget { get; set; } = null!;
+
     public static BudgetItem CreateBudgetItem(int id, decimal plannedAmount, int budgetId, int operationCategoryId, int familyMemberId)
     {
         return new BudgetItem
@@ -42,6 +44,6 @@ public class BudgetItem
 
     public OperationCategory OperationCategory = null!;
 
-    public Budget Budget = null!;
+    
 
 }
